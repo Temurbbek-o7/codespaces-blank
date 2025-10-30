@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rozmatov Temurbek — Portfolio</title>
+    <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="brand">
+            <a href="#home" class="name">Rozmatov Temurbek</a>
+            <button class="nav-toggle" aria-label="Menyuni ochish" id="navToggle">☰</button>
+        </div>
+
+        <nav class="nav" id="nav">
+            <a href="#haqida">Haqida</a>
+            <a href="#loyihalar">Loyihalar</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section id="home" class="hero">
+        <h1>Salom! Men Rozmatov temurbek</h1>
+        <p class="lead">HTML, CSS, JavaScript, ct.js va Git/GitHub bo‘yicha o‘rganuvchi. Quyida men yaratgan oddiy loyihalar va aloqa ma'lumotlari.</p>
+        <div class="hero-actions">
+            <button class="btn primary" id="aboutBtn">Mening haqida</button>
+            <a class="btn ghost" href="#loyihalar">Loyihalarga o‘tish</a>
+        </div>
+    </section>
+
+    <section id="haqida" class="section">
+        <h2>Haqida</h2>
+        <p>Men veb-texnologiyalar va o‘yin yaratuvchi ct.js bilan ishlashni o‘rganmoqdaman. Git va GitHub orqali loyihalarni boshqarish va hamkorlik qilaman. Maqsad — sodda, tezkor va chiroyli interfeyslar yaratish.</p>
+    </section>
+
+    <section id="loyihalar" class="section">
+        <h2>Loyihalar</h2>
+        <div class="cards">
+            <article class="card">
+                <h3>Veb sahifa (HTML/CSS/JS)</h3>
+                <p>Sodda javob beruvchi portfolio sahifasi, mobilga mos dizayn.</p>
+                <button class="btn" data-msg="Bu loyiham HTML/CSS/JS bilan yaratilgan.">Ko'proq</button>
+            </article>
+
+            <article class="card">
+                <h3>ct.js o'yini</h3>
+                <p>ct.js yordamida kichik 2D o'yin — fizika va animatsiyalar.</p>
+                <button class="btn" data-msg="ct.js loyihasi: o'yin prototipi va interaktivlik.">Ko'proq</button>
+            </article>
+
+            <article class="card">
+                <h3>Git / GitHub</h3>
+                <p>Versiya nazorati va GitHub Actions yordamida CI/CD jarayonlari.</p>
+                <button class="btn" data-msg="Git va GitHub: repozitoriyalar, branchlar va pull requestlar.">Ko'proq</button>
+            </article>
+
+            <article class="card">
+                <h3>Telegram bot</h3>
+                <p>Telegram bot: xabarlarni qabul qilish, buyruqlar va oddiy avtomatlashtirish. Botni ochish uchun tugmani bosing.</p>
+                <button class="btn" data-msg="Telegram botga yo'naltirilmoqda..." data-link="https://t.me/YourBotUsername">Ochish</button>
+            </article>
+        </div>
+    </section>
+
+    <section id="kontakt" class="section">
+        <h2>Kontakt</h2>
+        <p>Email: <a href="mailto:email@misol.uz">rozmatovtemur1@gmail.com</a></p>
+        <p>Agar loyiha yoki savollar bo'lsa, xabar qoldiring:</p>
+        <form id="contactForm" class="contact-form" onsubmit="return false;">
+            <input type="text" name="name" placeholder="Ismingiz" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <textarea name="message" rows="4" placeholder="Xabar..." required></textarea>
+            <div class="form-actions">
+                <button class="btn primary" id="sendBtn">Xabar yuborish</button>
+                <button class="btn ghost" type="reset">Tozalash</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© <span id="year"></span> Ism Familiya — Barcha huquqlar himoyalangan.</p>
+    </div>
+</footer>
+
+<script>
+/* Minimal JS: mobil menyu, avtomatik yil va interaktiv tugmalar */
+(function(){
+    // Yilni qo'yish
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobil menyu toggle
+    const nav = document.getElementById('nav');
+    const toggle = document.getElementById('navToggle');
+    toggle.addEventListener('click', ()=> {
+        nav.classList.toggle('open');
+    });
+
+    // "Mening haqida" tugmasi - sahifani bo'limga siljitish va alert
+    document.getElementById('aboutBtn').addEventListener('click', ()=>{
+        document.getElementById('haqida').scrollIntoView({behavior:'smooth'});
+        alert("Yaxshi! Haqida bo'limiga o'tdingiz.");
+    });
+
+    // Loyihalar kartalaridagi tugmalar
+    document.querySelectorAll('.card .btn').forEach(btn=>{
+        btn.addEventListener('click', ()=> {
+            alert(btn.getAttribute('data-msg'));
+        });
+    });
+
+    // Kontakt form send - alert bilan namuna
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+        alert("Xabaringiz jo'natildi. Tez orada bog'lanaman.");
+        document.getElementById('contactForm').reset();
+    });
+
+})();
+</script>
+</body>
+</html>
